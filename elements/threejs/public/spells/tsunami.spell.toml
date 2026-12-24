@@ -1,0 +1,67 @@
+# Tsunami (water's hero spell). Rebuilt from Ultra Elements (MIT). Both engines read this file.
+#
+# Water streams off the floor into a swell welling up behind the target. On release it rears into
+# a wall of water, the lip pitches forward and curls into a barrel over the target, plunges in a
+# splash of spray, drops and mist, and runs on as a foaming bore that thins into a laced sheet.
+# It throws the founding water's drop, spray and mist kinds (water.spell.toml).
+id = "tsunami"
+name = "Tsunami"
+element = "water"
+shape = "area"
+order = 10.0
+
+[timing]
+charge = 1.0
+impact = 2.8
+linger = 3.2
+
+[params]
+height = 6.0
+width = 13.0
+speed = 1.0
+curl = 1.0
+peel = 1.0
+# Degrees the sweep turns from the line between the target and the caster.
+angle = -60.0
+foam = 1.0
+spray = 1.0
+mist = 1.0
+wetness = 1.0
+clarity = 1.0
+tint = "#2fe4ff"
+foam_color = "#f2f6f7"
+
+# Each setting's [min, max, step].
+[ranges]
+height = [2.0, 8.0, 0.1]
+width = [6.0, 20.0, 0.1]
+speed = [0.5, 1.8, 0.01]
+curl = [0.4, 1.5, 0.01]
+peel = [0.0, 2.5, 0.01]
+angle = [-90.0, 90.0, 1.0]
+foam = [0.0, 2.0, 0.01]
+spray = [0.0, 3.0, 0.01]
+mist = [0.0, 3.0, 0.01]
+wetness = [0.0, 2.0, 0.01]
+clarity = [0.2, 3.0, 0.01]
+
+[presets."rogue wave"]
+height = 7.5
+width = 17.0
+speed = 0.85
+clarity = 0.7
+spray = 1.4
+mist = 1.4
+
+[presets.tropical]
+tint = "#1fe0c8"
+clarity = 1.7
+foam = 1.2
+height = 4.0
+
+[presets.abyssal]
+tint = "#1a4dff"
+clarity = 0.6
+foam = 0.7
+mist = 1.6
+foam_color = "#cfe0f0"

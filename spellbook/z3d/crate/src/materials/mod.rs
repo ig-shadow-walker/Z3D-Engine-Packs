@@ -1,0 +1,43 @@
+//! Materials of single spells and small families (the reference's `materials/`): each file is a
+//! shape's shader with its numbers.
+
+pub mod afterimage;
+pub mod astral_stone;
+pub mod bead_orbit;
+pub mod beam;
+pub mod bone_rib;
+pub mod brine_ice;
+pub mod brood_egg;
+pub mod cascade_beam;
+pub mod daystar;
+pub mod deflection_sheet;
+pub mod ember_trail;
+pub mod feather;
+pub mod firewalk;
+pub mod frost_field;
+pub mod geyser_drop;
+pub mod ghost_iron;
+pub mod glacial_lance;
+pub mod glacier;
+pub mod hail;
+pub mod ice;
+pub mod lightning;
+pub mod magma_blob;
+pub mod meteor;
+pub mod mirage_skin;
+pub mod mycelium_seep;
+pub mod petal;
+pub mod photon_beam;
+pub mod prism;
+pub mod sheet_ice;
+pub mod singularity;
+pub mod snare;
+pub mod snow_slab;
+pub mod sunspear;
+pub mod tectonic;
+pub mod thin_film;
+pub mod umbra;
+pub mod vine_bark;
+pub mod volley;
+pub mod volumetric_fire;
+pub mod wildfire;

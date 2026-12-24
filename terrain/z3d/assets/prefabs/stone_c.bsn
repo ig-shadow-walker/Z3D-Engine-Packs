@@ -1,0 +1,4 @@
+// The terrain pack's StoneC (Poly Haven's rock_moss_set_02, CC0), with its own scanned textures.
+// Place it with `:"packs/terrain/prefabs/stone_c.bsn"` and a Transform.
+WorldAssetRoot("packs/terrain/models/StoneC.glb#Scene0")
+Transform

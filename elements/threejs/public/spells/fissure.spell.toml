@@ -1,0 +1,195 @@
+# Fissure: the ground splits open over magma. Rebuilt from Ultra Elements (MIT). Both engines read
+# this file: change a setting here and the spell changes.
+id = "fissure"
+name = "Fissure"
+element = "earth"
+shape = "area"
+order = 10
+
+[timing]
+charge = 0.9
+impact = 0.35
+linger = 6
+
+[params]
+width = 0.42
+depth = 1.1
+reach = 9
+overshoot = 1.6
+hold = 4.2
+temperature = 1350
+intensity = 1
+lips = 5
+lipHeight = 0.4
+unzip = 0.2
+debris = 1
+steam = 1
+dust = 1
+haze = 1
+shake = 1
+tint = "#ffffff"
+
+# Each setting's [min, max, step].
+[ranges]
+width = [0.15, 1, 0.01]
+depth = [0.4, 2.5, 0.01]
+reach = [3, 16, 0.1]
+overshoot = [0, 4, 0.05]
+hold = [1.5, 9, 0.1]
+temperature = [900, 2600, 10]
+intensity = [0, 3, 0.01]
+lips = [0, 8, 1]
+lipHeight = [0.2, 1.8, 0.01]
+unzip = [0.02, 0.8, 0.01]
+debris = [0, 3, 0.01]
+steam = [0, 3, 0.01]
+dust = [0, 3, 0.01]
+haze = [0, 3, 0.01]
+shake = [0, 2, 0.01]
+
+[presets."obsidian rift"]
+temperature = 1100
+width = 0.3
+depth = 1.8
+steam = 2
+intensity = 1.3
+lipHeight = 0.55
+
+[presets.cataclysm]
+width = 0.75
+reach = 13
+lips = 8
+lipHeight = 1.25
+debris = 1.7
+dust = 1.5
+shake = 1.6
+unzip = 0.32
+hold = 5.5
+
+[presets."sulfur vent"]
+tint = "#8fb0ff"
+temperature = 2400
+steam = 2.4
+debris = 0.7
+intensity = 0.8
+
+[kinds.spatter]
+style = "glow"
+drag = 0.25
+gravity = 9.8
+kill_on_collide = true
+life = [0.7, 1.5]
+size = [0.026, 0.012]
+stretch = 0.045
+emissive = 2.6
+temp = [1500, 820]
+paints = "heat"
+paint_amount = 0.022
+fade_out = 0.2
+
+[kinds.glob]
+style = "debris"
+mesh = "rock"
+gravity = 9.8
+drag = 0.06
+restitution = 0.12
+friction = 0.8
+life = [2.6, 3.8]
+size = [0.075, 0.075]
+spin = 5
+color = ["#17100c", "#ff772a"]
+alpha = [1, 0.85]
+fade_out = 0.15
+force_response = 0
+paints = "heat"
+paint_amount = 0.035
+emissive = 7
+
+[kinds.fountain]
+style = "glow"
+drag = 0.35
+gravity = 9.8
+kill_on_collide = true
+life = [0.8, 1.5]
+size = [0.028, 0.014]
+stretch = 0.05
+emissive = 2.6
+temp = [1450, 880]
+paints = "heat"
+paint_amount = 0.011
+fade_out = 0.2
+
+[kinds.gas]
+style = "media"
+emissive = 0
+drag = 1.1
+buoyancy = 3.2
+curl = 1.1
+curl_scale = 0.25
+life = [2.4, 3.8]
+size = [0.45, 2.6]
+size_pow = 0.5
+color = ["#a3a7ad", "#757b84"]
+alpha = [0.085, 0]
+density = 1.3
+erosion = 0.65
+fade_in = 0.1
+fade_out = 0.55
+force_response = 0.8
+light_response = 1.6
+
+[kinds.steam]
+style = "media"
+emissive = 0
+drag = 1.5
+buoyancy = 2.6
+curl = 1.4
+curl_scale = 0.35
+life = [1.3, 2.6]
+size = [0.22, 1.5]
+size_pow = 0.5
+color = ["#cfc9c4", "#8f8984"]
+alpha = [0.13, 0]
+density = 1.4
+erosion = 0.7
+fade_in = 0.08
+fade_out = 0.5
+force_response = 0.8
+light_response = 1
+
+[kinds.dust]
+style = "media"
+emissive = 0
+drag = 2.2
+buoyancy = -0.2
+curl = 0.6
+curl_scale = 0.2
+life = [2.2, 3.8]
+size = [0.4, 1.8]
+size_pow = 0.55
+color = ["#4a3f36", "#3a322c"]
+alpha = [0.2, 0.08]
+density = 2.2
+erosion = 0.55
+fade_in = 0.05
+fade_out = 0.6
+force_response = 0.5
+light_response = 0.35
+
+[kinds.haze]
+style = "media"
+emissive = 0
+drag = 2.5
+buoyancy = 1.8
+curl = 0.8
+curl_scale = 0.5
+life = [0.8, 1.5]
+size = [0.5, 1.1]
+color = ["#ffffff", "#ffffff"]
+alpha = [0.018, 0]
+density = 0.6
+erosion = 0.3
+distortion = 40
+fade_in = 0.25
+fade_out = 0.4
+force_response = 0.6

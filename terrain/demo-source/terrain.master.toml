@@ -1,0 +1,84 @@
+# The terrain pack's demo landscape, z3d's take on Terrain3D's demo: grassy hills, a band of
+# cliffs below a plateau with a cave through it (both mouths are holes in the cliff; the tunnel
+# model goes in them: see packs/terrain/demo.bsn), a path to the cave, rocks and grass. Format:
+# the engine's terrain/FORMAT.md. recipe.toml makes the land: `z3d terrain generate --terrain
+# packs/terrain/demo`. Copy the folder to terrain/<name>/ before changing it: the pack's files
+# are replaced when the pack updates.
+version = 2
+region_size = 256
+vertex_spacing = 1.0
+regions = []
+
+[material]
+world_background = "noise"   # low hills beyond the regions
+world_noise_height = 24.0
+ground_level = 6.0
+region_blend = 0.6
+auto_shader = true
+auto_base_texture = 0        # cliff on slopes
+auto_overlay_texture = 1     # grass on the flat
+auto_height_reduction = 0.05
+dual_scaling = true          # the cliff texture also at a larger scale in the distance
+dual_scale_texture = 0
+noise1_angle = 0.1
+
+# The pack's two ground textures (ambientCG, CC0), with Terrain3D's demo settings.
+[[textures]]                 # 0
+name = "cliff"
+albedo = "packs/terrain/textures/rock023_alb_ht.png"
+normal = "packs/terrain/textures/rock023_nrm_rgh.png"
+normal_depth = 1.5
+ao_strength = 1.0
+ao_light_affect = 0.8
+roughness = -0.05
+
+[[textures]]                 # 1
+name = "grass"
+albedo = "packs/terrain/textures/ground037_alb_ht.png"
+normal = "packs/terrain/textures/ground037_nrm_rgh.png"
+albedo_color = [0.62, 0.78, 0.56, 1.0]
+normal_depth = 1.4
+ao_strength = 1.0
+detiling_rotation = 0.161
+
+# What the recipe's [[scatter]] rules place: grass cards and the pack's three rocks.
+[[meshes]]                   # 0
+name = "grass"
+generated_faces = 2
+generated_size = [0.9, 0.7]
+cast_shadows = false
+lod_ranges = [80.0]
+wind_strength = 0.08
+
+[[meshes]]                   # 1
+name = "rock_a"
+scene = "packs/terrain/models/RockA.glb"
+lod_ranges = [300.0]
+[meshes.material]
+albedo = "packs/terrain/textures/rock023_alb_ht.png"
+albedo_color = [0.8, 0.78, 0.75, 1.0]
+normal_map = "packs/terrain/textures/rock023_nrm_rgh.png"
+roughness_map = "packs/terrain/textures/rock023_nrm_rgh.png#roughness=a"   # Terrain3D packs roughness in the alpha
+roughness = 1.0
+
+[[meshes]]                   # 2
+name = "rock_b"
+scene = "packs/terrain/models/RockB.glb"
+lod_ranges = [300.0]
+[meshes.material]
+albedo = "packs/terrain/textures/rock023_alb_ht.png"
+albedo_color = [0.8, 0.78, 0.75, 1.0]
+normal_map = "packs/terrain/textures/rock023_nrm_rgh.png"
+roughness_map = "packs/terrain/textures/rock023_nrm_rgh.png#roughness=a"   # Terrain3D packs roughness in the alpha
+roughness = 1.0
+
+[[meshes]]                   # 3
+name = "rock_c"
+scene = "packs/terrain/models/RockC.glb"
+lod_ranges = [300.0]
+[meshes.material]
+albedo = "packs/terrain/textures/rock023_alb_ht.png"
+albedo_color = [0.8, 0.78, 0.75, 1.0]
+normal_map = "packs/terrain/textures/rock023_nrm_rgh.png"
+roughness_map = "packs/terrain/textures/rock023_nrm_rgh.png#roughness=a"   # Terrain3D packs roughness in the alpha
+roughness = 1.0

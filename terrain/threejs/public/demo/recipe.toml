@@ -1,0 +1,183 @@
+# How `z3d terrain generate` makes the terrain pack's demo landscape (512 m across, 2 × 2
+# regions of 256): rolling grassy hills in the north, a band of cliffs across the middle, a
+# plateau above them, a cave whose two mouths open in the cliffs (the Tunnel model fits them:
+# see the demo scene), a path up the valley to the west mouth, then texturing rules and the
+# grass and rocks. The same recipe and seed always make the same land.
+seed = 3
+size = 512
+center = [0.0, 0.0]
+base_height = 0.0
+
+[[layers]]
+type = "noise"         # rolling hills
+kind = "fbm"
+scale = 200.0
+height = 34.0
+octaves = 6
+warp = 30.0
+
+[[layers]]
+type = "noise"         # smaller crests
+kind = "ridged"
+scale = 70.0
+height = 5.0
+seed = 4
+
+[[layers]]
+type = "erosion"
+kind = "hydraulic"
+strength = 0.35
+
+[[layers]]
+type = "flatten"       # level ground in front of the west mouth (the Tunnel model's floor)
+at = [-51.6, -24.0]
+radius = 12.0
+falloff = 25.0
+height = 17.0
+
+[[layers]]
+type = "flatten"       # and the east mouth
+at = [91.6, -24.0]
+radius = 12.0
+falloff = 25.0
+height = 17.0
+
+# The plateau: huge, steep-footed rises (sharpness below 1) whose edges are the cliffs. Where
+# they overlap the plateau layer below presses them to one top, so the cliff line wanders.
+[[layers]]
+type = "mountain"      # its edge passes just in front of both cave mouths
+at = [20.0, 280.5]
+radius = 300.0
+height = 90.0
+sharpness = 0.25
+roughness = 0.55
+
+[[layers]]
+type = "mountain"      # a spur in the west
+at = [-190.0, 60.0]
+radius = 120.0
+height = 70.0
+sharpness = 0.3
+roughness = 0.4
+seed = 1
+
+[[layers]]
+type = "mountain"      # and one in the east
+at = [205.0, 45.0]
+radius = 95.0
+height = 70.0
+sharpness = 0.3
+roughness = 0.4
+seed = 2
+
+[[layers]]
+type = "plateau"       # the top, pressed down to about 42 m
+height = 40.0
+strength = 0.6
+smoothness = 4.0
+
+[[layers]]
+type = "terraces"      # a ledge or two in the cliffs
+step = 10.0
+sharpness = 0.45
+range = [29.0, 50.0]
+
+[[layers]]
+type = "path"          # up the valley to the west mouth
+points = [[-210.0, -240.0], [-150.0, -155.0], [-85.0, -115.0], [-45.0, -60.0], [-51.6, -20.0]]
+width = 4.0
+falloff = 5.0
+depth = 0.15
+smooth = 30.0
+texture = 0
+
+# The cave's mouths: the Tunnel model's two ends stand out of the cliff's foot (their floors at
+# 17 m); holes open the cliff inside them. A hole takes away the ground's triangles around each
+# pixel in it.
+[[layers]]
+type = "hole"
+at = [-54.6, -10.6]
+radius = 1.2
+
+[[layers]]
+type = "hole"
+at = [-52.6, -10.6]
+radius = 1.2
+
+[[layers]]
+type = "hole"
+at = [-50.6, -10.6]
+radius = 1.2
+
+[[layers]]
+type = "hole"
+at = [-48.6, -10.6]
+radius = 1.2
+
+[[layers]]
+type = "hole"
+at = [88.6, -10.6]
+radius = 1.2
+
+[[layers]]
+type = "hole"
+at = [90.6, -10.6]
+radius = 1.2
+
+[[layers]]
+type = "hole"
+at = [92.6, -10.6]
+radius = 1.2
+
+[[layers]]
+type = "hole"
+at = [94.6, -10.6]
+radius = 1.2
+
+[[textures]]           # cliff on steep ground (the autoshader blends the rest)
+texture = 0
+slope = [34.0, 90.0]
+softness = 6.0
+
+[[textures]]           # bare rock in patches on the plateau
+texture = 0
+height = [40.0, 200.0]
+noise = { scale = 25.0, threshold = 0.68 }
+strength = 0.8
+
+[[scatter]]            # grass in patches on gentle, grassy ground
+mesh = "grass"
+density = 0.35
+slope_range = [0.0, 22.0]
+textures = [1]
+noise = { scale = 30.0, threshold = 0.45, softness = 0.15 }
+scale = [0.7, 1.3]
+random_darken = 0.25
+random_hue = 6.0
+
+[[scatter]]            # boulders fallen at the foot of the cliffs
+mesh = "rock_a"
+density = 0.003
+slope_range = [12.0, 50.0]
+scale = [0.15, 0.4]
+tilt = 25.0
+height_offset = -1.0
+seed = 1
+
+[[scatter]]
+mesh = "rock_b"
+density = 0.002
+slope_range = [12.0, 50.0]
+scale = [0.15, 0.35]
+tilt = 25.0
+height_offset = -1.5
+seed = 2
+
+[[scatter]]            # and a few out in the fields
+mesh = "rock_c"
+density = 0.0006
+slope_range = [0.0, 20.0]
+scale = [0.12, 0.3]
+tilt = 15.0
+height_offset = -2.0
+seed = 3

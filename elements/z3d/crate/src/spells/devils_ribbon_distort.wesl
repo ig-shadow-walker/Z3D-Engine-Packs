@@ -1,0 +1,28 @@
+// Dust Devils' dust sheets, a weak cylindrical lens.
+import z3d_engine::vfx::fx::{time, noise3v};
+import z3d_engine::vfx::ribbon::{RibbonOut, refract_scene, refract_coverage};
+
+fn devil_ss(e0: f32, e1: f32, x: f32) -> f32 {
+    let k = clamp((x - e0) / (e1 - e0), 0.0, 1.0);
+    return k * k * (3.0 - 2.0 * k);
+}
+
+// Streaky dust flowing up the helix. x: alpha, y: the light's variation, z: distortion (m).
+fn devil_shade(r: RibbonOut) -> vec3<f32> {
+    let u = r.uv.x;
+    let v = r.uv.y;
+    let ends = devil_ss(0.0, 0.07, u) * (1.0 - devil_ss(0.7, 1.0, u)) * (1.0 - devil_ss(r.p3.z - 0.15, r.p3.z, u));
+    let n = noise3v(vec3<f32>(u * 1.3 - time() * 0.42 + r.p0.w, v * 0.11 + r.p0.w * 0.7, u * 0.2 + r.p0.w * 0.31));
+    let edge = exp(-2.2 * v * v);
+    let body = 0.3 + 0.7 * devil_ss(0.3, 0.7, n.r + 0.25 * (edge - 0.5));
+    let alpha = r.p3.w * edge * body * ends * (1.0 - 0.5 * u);
+    let distortion = r.p0.y * v * exp(-3.0 * v * v) * 2.33 * ends * min(r.p3.w * 3.0, 1.0);
+    return vec3<f32>(alpha, n.g, distortion);
+}
+
+@fragment
+fn fragment(r: RibbonOut) -> @location(0) vec4<f32> {
+    let s = devil_shade(r);
+    let offset = r.dist * s.z;
+    return refract_scene(r.clip, offset, refract_coverage(offset));
+}

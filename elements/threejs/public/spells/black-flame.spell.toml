@@ -1,0 +1,187 @@
+# Black Flame (hybrid, void + fire): fire that drinks light instead of giving it, with a violet
+# corona and embers. Rebuilt from Ultra Elements (MIT). Both engines read this file: change a
+# setting here and the spell changes.
+id = "black-flame"
+name = "Black Flame"
+element = "hybrid"
+order = 70
+shape = "area"
+radius = 0.4
+
+[timing]
+charge = 1.0
+impact = 3.0
+linger = 2.2
+
+[params]
+size = 1.0
+height = 1.0
+intensity = 1.0
+absorb = 1.0
+embers = 1.0
+swirl = 1.0
+smoke = 1.0
+corruption = 1.0
+knockback = 1.0
+rim = "#8a3dff"
+core = "#efdcff"
+
+# Each setting's [min, max, step].
+[ranges]
+size = [0.5, 1.8, 0.01]
+height = [0.5, 1.8, 0.01]
+intensity = [0.0, 3.0, 0.01]
+absorb = [0.2, 2.0, 0.01]
+embers = [0.0, 3.0, 0.01]
+swirl = [0.0, 3.0, 0.01]
+smoke = [0.0, 3.0, 0.01]
+corruption = [0.0, 3.0, 0.01]
+knockback = [0.0, 3.0, 0.01]
+
+[presets.hellmouth]
+rim = "#ff3a1e"
+core = "#ffd9b8"
+embers = 1.6
+swirl = 1.4
+
+[presets."soul fire"]
+rim = "#2dffc0"
+core = "#dafff2"
+absorb = 0.8
+smoke = 0.5
+
+[presets.eclipse]
+rim = "#ffae3a"
+core = "#fff3d6"
+absorb = 1.6
+intensity = 1.4
+height = 1.25
+embers = 0.6
+
+# Black licks tearing off the column: absorbing, no glow, buoyant, curling, eroding away.
+[kinds.lick]
+style = "media"
+absorbing = true
+light_response = 0.1
+drag = 2.6
+buoyancy = 4.4
+curl = 3.0
+curl_scale = 0.55
+force_response = 0.0
+life = [0.3, 0.7]
+size = [0.16, 0.42]
+size_pow = 0.6
+color = ["#030206", "#010102"]
+alpha = [0.95, 0.0]
+density = 9.0
+erosion = 1.7
+fade_in = 0.08
+fade_out = 0.45
+
+# The corona round the licks: violet glowing media, short-lived.
+[kinds.corona]
+style = "media"
+emissive = 3.0
+drag = 3.2
+buoyancy = 3.6
+curl = 3.2
+curl_scale = 0.5
+force_response = 0.0
+life = [0.2, 0.5]
+size = [0.14, 0.32]
+size_pow = 0.7
+color = ["#c9a0ff", "#6a20ff"]
+alpha = [0.7, 0.0]
+density = 4.0
+erosion = 1.6
+fade_in = 0.05
+fade_out = 0.5
+
+# Violet embers carried on the curling draught, twinkling, cooling to a dull deep violet.
+[kinds.ember]
+style = "glow"
+drag = 1.7
+buoyancy = 2.3
+gravity = 1.1
+curl = 5.5
+curl_scale = 0.75
+restitution = 0.3
+friction = 0.4
+life = [1.4, 3.2]
+size = [0.026, 0.01]
+size_pow = 0.5
+stretch = 0.03
+emissive = 16.0
+flicker = 0.65
+color = ["#b47dff", "#2a0a5c"]
+alpha = [1.0, 0.15]
+fade_in = 0.1
+fade_out = 0.35
+paints = "corruption"
+paint_amount = 0.04
+
+# Heavy cinders flung by the eruption: violet coals with weight.
+[kinds.cinder]
+style = "glow"
+drag = 0.6
+gravity = 9.8
+restitution = 0.35
+friction = 0.3
+force_response = 0.4
+life = [0.6, 1.5]
+size = [0.03, 0.012]
+stretch = 0.012
+emissive = 11.0
+flicker = 0.5
+color = ["#9a55ff", "#260850"]
+alpha = [1.0, 0.2]
+paints = "corruption"
+paint_amount = 0.06
+
+# Void's motes (the original borrows them from the void spell): violet, converging.
+[kinds.void_mote]
+style = "glow"
+drag = 0.2
+life = [0.7, 1.1]
+size = [0.016, 0.006]
+stretch = 0.03
+emissive = 2.4
+color = ["#a780ff", "#6a2dff"]
+alpha = [0.3, 1.0]
+fade_in = 0.3
+fade_out = 0.1
+force_response = 1.0
+
+# Void's smoke: dark, light-drinking.
+[kinds.void_smoke]
+style = "media"
+absorbing = true
+drag = 2.4
+buoyancy = 0.2
+curl = 0.9
+curl_scale = 0.25
+life = [1.6, 3.2]
+size = [0.8, 2.8]
+size_pow = 0.6
+color = ["#0d0718", "#07050c"]
+alpha = [0.85, 0.0]
+density = 2.2
+erosion = 0.5
+fade_in = 0.04
+force_response = 0.35
+
+# Void's ash: black flecks rising.
+[kinds.void_ash]
+style = "media"
+absorbing = true
+drag = 1.4
+curl = 1.4
+curl_scale = 0.5
+life = [1.0, 2.2]
+size = [0.09, 0.03]
+color = ["#000000", "#030106"]
+alpha = [0.95, 0.0]
+density = 25.0
+erosion = 0.15
+fade_in = 0.1
+force_response = 0.6

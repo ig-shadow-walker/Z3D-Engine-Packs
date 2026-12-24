@@ -1,0 +1,139 @@
+# Ball Lightning: a plasma sphere that swells out of converging micro-arcs, drifts slowly and
+# erratically towards the target throwing snapped arcs at whatever is near, destabilises as it
+# closes in, then collapses and detonates. Rebuilt from Ultra Elements (MIT). Both engines read
+# this file: change a setting here and the spell changes.
+id = "ball-lightning"
+name = "Ball Lightning"
+element = "lightning"
+order = 10
+shape = "projectile"
+radius = 0.3
+
+[timing]
+charge = 0.9
+impact = 0.5
+linger = 2.6
+sustain = 8.0
+
+[params]
+size = 1.0
+speed = 3.6
+wander = 1.0
+intensity = 1.0
+arcs = 1.0
+reach = 5.5
+instability = 1.0
+blast = 1.0
+bolts = 12
+sparks = 1.0
+core = "#eef3ff"
+glow = "#5b78ff"
+plasma = "#a48dff"
+
+# Each setting's [min, max, step].
+[ranges]
+size = [0.4, 2.5, 0.01]
+speed = [1.0, 12.0, 0.1]
+wander = [0.0, 3.0, 0.01]
+intensity = [0.1, 3.0, 0.01]
+arcs = [0.0, 3.0, 0.01]
+reach = [1.0, 9.0, 0.1]
+instability = [0.0, 2.0, 0.01]
+blast = [0.3, 2.5, 0.01]
+bolts = [0, 14, 1]
+sparks = [0.0, 3.0, 0.01]
+
+[presets."st elmo"]
+core = "#e8fffb"
+glow = "#1fd6c8"
+plasma = "#7fffe6"
+wander = 1.4
+
+[presets.ember]
+core = "#fff2dc"
+glow = "#ff7a1f"
+plasma = "#ffc35a"
+speed = 2.6
+instability = 1.4
+
+[presets."violet storm"]
+core = "#f5e8ff"
+glow = "#8a3dff"
+plasma = "#ff6bf0"
+arcs = 1.8
+blast = 1.4
+intensity = 1.3
+
+# Sparks the ball sheds and throws (recoloured by the look).
+[kinds.spark]
+style = "glow"
+drag = 0.4
+gravity = 9.8
+restitution = 0.4
+friction = 0.35
+life = [0.25, 0.9]
+size = [0.025, 0.008]
+stretch = 0.035
+emissive = 6.0
+color = ["#e8f0ff", "#6f8cff"]
+alpha = [1.0, 0.0]
+paints = "heat"
+paint_amount = 0.03
+
+# Molten plasma beads: dribble off the ball, bounce and skitter on the floor, burning in.
+[kinds.bead]
+style = "glow"
+drag = 0.25
+gravity = 9.8
+restitution = 0.5
+friction = 0.25
+life = [0.7, 1.7]
+size = [0.034, 0.012]
+stretch = 0.012
+emissive = 8.0
+color = ["#ffffff", "#8a7dff"]
+alpha = [1.0, 0.0]
+fade_out = 0.4
+paints = "glow"
+paint_amount = 0.06
+
+# Ionisation motes streaming into the forming ball (as lightning's).
+[kinds.mote]
+style = "glow"
+drag = 1.2
+life = [0.35, 0.7]
+size = [0.018, 0.006]
+stretch = 0.02
+emissive = 5.0
+color = ["#cfe0ff", "#7a9bff"]
+alpha = [0.0, 1.0]
+fade_in = 0.5
+fade_out = 0.2
+force_response = 1.0
+
+# Ozone glints rising off it (as lightning's).
+[kinds.ozone]
+style = "glow"
+drag = 2.0
+buoyancy = 0.4
+curl = 1.2
+curl_scale = 0.6
+life = [0.8, 1.6]
+size = [0.015, 0.005]
+emissive = 2.0
+color = ["#9fc0ff", "#4a6aff"]
+alpha = [0.8, 0.0]
+
+# Smoke off the blast's burn (as lightning's).
+[kinds.smoke]
+style = "media"
+drag = 1.5
+buoyancy = 0.9
+curl = 1.3
+life = [1.1, 2.4]
+size = [0.25, 1.2]
+color = ["#3a3d45", "#26282e"]
+alpha = [0.09, 0.0]
+density = 1.2
+erosion = 0.65
+light_response = 1.2

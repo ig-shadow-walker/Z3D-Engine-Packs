@@ -1,0 +1,7 @@
+// The terrain pack's tunnel (from Terrain3D's demo): a curved cave passage, 520 × 30 × 250 m as
+// modelled; the demo scales it to 0.3. Place it with `:"packs/terrain/prefabs/tunnel.bsn"` and a
+// Transform. No normal map: the model's UVs stretch the texture along the passage, and a
+// normal map turns that stretch into streaks.
+Mesh3d("packs/terrain/models/Tunnel.glb#Mesh0/Primitive0")
+MeshMaterial3d(StandardMaterial { base_color: Color::srgb(0.55, 0.52, 0.48), base_color_texture: Some("packs/terrain/textures/rock023_alb_ht.png"), perceptual_roughness: 0.95 })
+Transform

@@ -1,0 +1,5 @@
+// The terrain pack's RockC (from Terrain3D's demo) with the pack's cliff texture. Place it with
+// `:"packs/terrain/prefabs/rock_c.bsn"` and a Transform.
+Mesh3d("packs/terrain/models/RockC.glb#Mesh0/Primitive0")
+MeshMaterial3d(StandardMaterial { base_color: Color::srgb(0.8, 0.78, 0.75), base_color_texture: Some("packs/terrain/textures/rock023_alb_ht.png"), normal_map_texture: Some("packs/terrain/textures/rock023_nrm_rgh.png"), metallic_roughness_texture: Some("packs/terrain/textures/rock023_nrm_rgh.png#roughness=a"), perceptual_roughness: 1.0 })
+Transform

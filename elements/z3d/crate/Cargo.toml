@@ -1,0 +1,19 @@
+[package]
+name = "z3d_pack_elements"
+description = "The elements pack's engine part: spells on the engine's effect systems."
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+# A version, not a path: each game points it at the engine on that computer. The pack turns on
+# the engine's effect systems (vfx) for the games that take it.
+z3d_engine = { version = "0.1.0", features = ["vfx"] }
+# Bevy's derive macros (materials, shader types) look for `bevy` among the crate's own
+# dependencies; games point it at the engine's Bevy like z3d_engine.
+bevy = { version = "0.20.1", default-features = false }
+serde = { version = "1", features = ["derive"] }
+toml = { version = "0.9", default-features = false, features = ["parse", "serde"] }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(z3d_reflect_trim)", "cfg(z3d_keep, values(any()))"] }

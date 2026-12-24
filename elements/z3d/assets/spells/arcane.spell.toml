@@ -1,0 +1,133 @@
+# Arcane: Arcane Barrage and Aegis. Rebuilt from Ultra Elements (MIT). Both engines read this
+# file: change a setting here and the spell changes.
+#
+# Arcane Barrage: a runic launch circle opens in front of the caster's focus and fires a swarm of
+# homing plasma missiles from its rim (proportional navigation, a corkscrew weave), each a
+# white-hot knot with a shimmering ribbon trail, bursting on impact.
+# Aegis: a dome of energy membrane (soap-film colours, crawling plasma filaments, refraction) rises
+# from a floor circle round the target (or the caster), ripples where things strike it and burns
+# away at the end.
+id = "arcane"
+name = "Arcane"
+element = "arcane"
+forms = ["Arcane Barrage", "Aegis"]
+shape = "projectile"
+speed = 24.0
+radius = 0.2
+
+[timing]
+charge = 0.55
+impact = 0.12
+linger = 1.1
+
+[params]
+missiles = 8
+speed = 24.0
+homing = 4.0
+spread = 1.0
+weave = 0.6
+sparkles = 1.0
+intensity = 1.0
+shield = 1.45
+duration = 6.0
+hex = 1.0
+distortion = 1.0
+pulse = 0.6
+# Aegis rises round the "target" or the "caster".
+anchor = "target"
+color = "#ff4fd8"
+core = "#ffe3fb"
+glow = "#b347ff"
+
+# Each setting's [min, max, step].
+[ranges]
+missiles = [1, 12, 1]
+speed = [8.0, 45.0, 0.1]
+homing = [2.0, 8.0, 0.1]
+spread = [0.0, 2.0, 0.01]
+weave = [0.0, 2.0, 0.01]
+sparkles = [0.0, 3.0, 0.01]
+intensity = [0.1, 3.0, 0.01]
+shield = [0.8, 3.0, 0.01]
+duration = [1.0, 20.0, 0.1]
+hex = [0.0, 3.0, 0.01]
+distortion = [0.0, 3.0, 0.01]
+pulse = [0.0, 3.0, 0.01]
+anchor = ["target", "caster"]
+
+[presets."frost ward"]
+color = "#4fc8ff"
+core = "#e6faff"
+glow = "#2f5bff"
+
+[presets."golden aegis"]
+color = "#ffb54a"
+core = "#fff4dc"
+glow = "#ff6a1a"
+hex = 1.4
+
+[presets."void swarm"]
+color = "#a35cff"
+core = "#f1e6ff"
+glow = "#2a0a6e"
+missiles = 12
+weave = 1.3
+homing = 5.5
+
+# Sparks off launches and impacts.
+[kinds.spark]
+style = "glow"
+drag = 1.1
+gravity = 5.0
+restitution = 0.35
+friction = 0.4
+life = [0.2, 0.6]
+size = [0.028, 0.006]
+stretch = 0.04
+emissive = 7.0
+color = ["#ffe3fb", "#ff4fd8"]
+alpha = [1.0, 0.0]
+
+# Sparkles shed by the missiles, curling away.
+[kinds.sparkle]
+style = "glow"
+drag = 2.2
+curl = 1.4
+curl_scale = 0.5
+life = [0.25, 0.7]
+size = [0.024, 0.004]
+stretch = 0.02
+emissive = 6.0
+color = ["#ffe3fb", "#b347ff"]
+alpha = [1.0, 0.0]
+fade_in = 0.01
+fade_out = 0.5
+
+# Motes gathering into the launch circle and rising round a shield.
+[kinds.mote]
+style = "glow"
+drag = 0.3
+life = [0.4, 0.6]
+size = [0.012, 0.026]
+stretch = 0.05
+emissive = 5.0
+color = ["#ffe3fb", "#ff4fd8"]
+alpha = [0.2, 1.0]
+fade_in = 0.3
+fade_out = 0.15
+force_response = 0.3
+
+# Incandescent grit (blackbody, whatever the spell's colour), skidding off what it struck.
+[kinds.deflect]
+style = "glow"
+drag = 0.7
+gravity = 9.8
+restitution = 0.35
+friction = 0.15
+life = [0.25, 0.8]
+size = [0.022, 0.006]
+stretch = 0.05
+emissive = 4.0
+temp = [2600.0, 1100.0]
+alpha = [1.0, 0.0]
+fade_out = 0.3

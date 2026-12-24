@@ -1,0 +1,176 @@
+# Frozen Lightning (hybrid, ice + lightning): a bolt that freezes into a crystal lattice with its
+# light trapped inside, then shatters. Rebuilt from Ultra Elements (MIT). Both engines read this
+# file: change a setting here and the spell changes.
+id = "frozen-lightning"
+name = "Frozen Lightning"
+element = "hybrid"
+order = 10
+shape = "strike"
+
+[timing]
+charge = 0.8
+# A cast sets its own: the strike, the freeze (0.75 s / freeze) and the hold.
+impact = 2.0
+linger = 2.4
+
+[params]
+intensity = 1.0
+branches = 6
+jag = 0.12
+thickness = 1.0
+spurs = 1.0
+freeze = 1.0
+hold = 1.0
+shatter = 1.0
+mist = 1.0
+glints = 1.0
+frost = 1.0
+core = "#e6f4ff"
+glow = "#4fc8ff"
+tint = "#a8dcff"
+
+# Each setting's [min, max, step].
+[ranges]
+intensity = [0.1, 3.0, 0.01]
+branches = [0, 8, 1]
+jag = [0.04, 0.25, 0.005]
+thickness = [0.4, 2.5, 0.01]
+spurs = [0.0, 2.0, 0.01]
+freeze = [0.4, 3.0, 0.01]
+hold = [0.2, 3.0, 0.01]
+shatter = [0.0, 3.0, 0.01]
+mist = [0.0, 3.0, 0.01]
+glints = [0.0, 3.0, 0.01]
+frost = [0.0, 2.0, 0.01]
+
+[presets.aurora]
+glow = "#3dffb0"
+core = "#e8fff4"
+tint = "#b8ffe8"
+
+[presets."void ice"]
+glow = "#9a5bff"
+core = "#f2e8ff"
+tint = "#c8b8ff"
+jag = 0.16
+
+[presets.glacier]
+glow = "#2f7dff"
+tint = "#5fa8ff"
+thickness = 1.5
+spurs = 1.6
+branches = 8
+
+# The original borrows these kinds from the ice and lightning spells.
+
+# Ice motes: cold glints streaming in to the focus.
+[kinds.ice_mote]
+style = "glow"
+drag = 0.25
+curl = 0.8
+curl_scale = 0.5
+life = [0.5, 0.75]
+size = [0.012, 0.006]
+stretch = 0.008
+emissive = 9.0
+color = ["#ffffff", "#8fe6ff"]
+alpha = [0.25, 1.0]
+fade_in = 0.35
+fade_out = 0.12
+force_response = 0.0
+
+# Ionisation motes round the focus.
+[kinds.lightning_mote]
+style = "glow"
+drag = 1.2
+life = [0.35, 0.7]
+size = [0.018, 0.006]
+stretch = 0.02
+emissive = 5.0
+color = ["#cfe0ff", "#7a9bff"]
+alpha = [0.0, 1.0]
+fade_in = 0.5
+fade_out = 0.2
+force_response = 1.0
+
+# Sinking cold mist: negative buoyancy, slides along the floor.
+[kinds.mist]
+style = "media"
+drag = 1.8
+buoyancy = -0.9
+curl = 0.5
+curl_scale = 0.22
+restitution = 0.0
+friction = 0.02
+life = [1.6, 2.8]
+size = [0.3, 1.2]
+size_pow = 0.6
+color = ["#e2f5ff", "#bcd9ec"]
+alpha = [0.05, 0.0]
+density = 1.1
+erosion = 0.6
+fade_in = 0.2
+fade_out = 0.45
+force_response = 0.5
+light_response = 1.6
+
+# Ice glints: bright chips that fall and bounce.
+[kinds.glint]
+style = "glow"
+drag = 0.6
+gravity = 6.5
+restitution = 0.3
+friction = 0.45
+life = [0.6, 1.6]
+size = [0.02, 0.006]
+stretch = 0.02
+emissive = 7.0
+color = ["#ffffff", "#86ddff"]
+alpha = [1.0, 0.0]
+
+# Shards of the shattered lattice: tumbling, bouncing.
+[kinds.shard]
+style = "debris"
+mesh = "shard"
+drag = 0.25
+gravity = 9.8
+restitution = 0.3
+friction = 0.55
+life = [3.2, 5.5]
+size = [0.3, 0.1]
+size_pow = 1.6
+spin = 9.0
+color = ["#e6f8ff", "#1d5f86"]
+alpha = [1.0, 0.04]
+fade_out = 0.25
+
+# Small ice chips.
+[kinds.chip]
+style = "debris"
+mesh = "shard"
+drag = 0.4
+gravity = 9.8
+restitution = 0.25
+friction = 0.5
+life = [0.8, 1.6]
+size = [0.09, 0.03]
+spin = 14.0
+color = ["#e6f8ff", "#1d5f86"]
+alpha = [1.0, 0.04]
+fade_out = 0.3
+
+# Blue sparks: bounce and skitter over the floor.
+[kinds.spark]
+style = "glow"
+drag = 0.4
+gravity = 9.8
+restitution = 0.4
+friction = 0.35
+life = [0.12, 0.6]
+size = [0.016, 0.005]
+stretch = 0.04
+emissive = 3.0
+color = ["#dfe9ff", "#5f7cff"]
+alpha = [1.0, 0.0]
+paints = "heat"
+paint_amount = 0.03

@@ -1,0 +1,7 @@
+# A z3d pack: games take it with `z3d pack add spellbook`. See README.md at the repository root.
+name = "spellbook"
+description = "100 spell effects in 15 schools (frost, storm, flame, arcane, tide, forge, chrono, blood, hive, stone, void, lumen, ink, verdant, aether), rebuilt from threejs-vfx: line casts and area casts, each with its travel, impact and fade, for Z3D and three.js games."
+author = "Zetta 3D"
+version = "0.1.0"
+# The z3d versions it works with.
+z3d = "0.1"

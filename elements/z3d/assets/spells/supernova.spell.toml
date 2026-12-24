@@ -1,0 +1,224 @@
+# Supernova: over the target a red giant is born, swells and pulsates, implodes into an instant of
+# black hole, then explodes: a white-hot fireball that cools into soot, a condensation dome and
+# ring, a refracting blast, ejecta, and a pulsar sweeping two beams through the smoke. Rebuilt from
+# Ultra Elements (MIT). Both engines read this file.
+id = "supernova"
+name = "Supernova"
+element = "light"
+order = 30
+shape = "area"
+radius = 4.0
+
+[timing]
+charge = 1.8
+impact = 1.4
+linger = 3.4
+
+[params]
+size = 1.0
+intensity = 1.0
+collapse = 1.0
+blast = 1.0
+fireball = 1.0
+soot = 1.0
+rays = 1.0
+lensing = 1.0
+pulsar = 1.0
+sparks = 1.0
+smoke = 1.0
+granules = 3.0
+star = "#ffb468"
+limb = "#d42a08"
+shock = "#bfe9ff"
+filament = "#ff4a2a"
+void = "#8a3dff"
+
+# Each setting's [min, max, step].
+[ranges]
+size = [0.6, 1.6, 0.01]
+intensity = [0.0, 3.0, 0.01]
+collapse = [0.0, 2.0, 0.01]
+blast = [0.4, 2.0, 0.01]
+fireball = [0.0, 3.0, 0.01]
+soot = [0.0, 2.0, 0.01]
+rays = [0.0, 3.0, 0.01]
+lensing = [0.0, 3.0, 0.01]
+pulsar = [0.0, 2.0, 0.01]
+sparks = [0.0, 3.0, 0.01]
+smoke = [0.0, 3.0, 0.01]
+granules = [1.5, 10.0, 0.1]
+
+[presets.betelgeuse]
+star = "#ffb468"
+limb = "#d42a08"
+shock = "#bfe9ff"
+filament = "#ff4a2a"
+void = "#8a3dff"
+size = 1.0
+granules = 3.0
+pulsar = 1.0
+collapse = 1.0
+soot = 1.0
+
+[presets."blue hypergiant"]
+star = "#eef3ff"
+limb = "#3d6dff"
+shock = "#ffffff"
+filament = "#ff4fb0"
+void = "#5a3dff"
+size = 1.2
+granules = 5.0
+pulsar = 1.4
+soot = 0.7
+
+[presets.kilonova]
+star = "#fff2c4"
+limb = "#ff9a10"
+shock = "#fff0c8"
+filament = "#ffc040"
+void = "#ff5a2a"
+size = 0.8
+granules = 2.2
+pulsar = 0.0
+collapse = 1.5
+rays = 1.6
+soot = 1.4
+
+# Stellar wind off the giant; the collapse sucks it back in.
+[kinds.wind]
+style = "glow"
+drag = 1.2
+buoyancy = 0.4
+curl = 2.0
+curl_scale = 0.6
+force_response = 1.0
+life = [0.6, 1.4]
+size = [0.022, 0.006]
+stretch = 0.02
+emissive = 3.5
+color = ["#ffcf8a", "#ff4a14"]
+alpha = [1.0, 0.0]
+fade_in = 0.1
+fade_out = 0.4
+
+# Blackbody ejecta: white streaks cooling to orange as they arc down, scorching where they land.
+[kinds.ejecta]
+style = "glow"
+drag = 0.45
+gravity = 7.0
+restitution = 0.25
+friction = 0.5
+force_response = 0.3
+life = [0.8, 2.0]
+size = [0.04, 0.01]
+stretch = 0.025
+emissive = 7.0
+temp = [4500.0, 1200.0]
+alpha = [1.0, 0.0]
+fade_in = 0.02
+fade_out = 0.3
+paints = "heat"
+paint_amount = 0.05
+
+# Fallback fireball (no volume free): blackbody flame that turns to smoke.
+[kinds.flame]
+style = "media"
+drag = 2.6
+buoyancy = 1.6
+curl = 2.4
+curl_scale = 0.6
+force_response = 0.5
+life = [0.45, 1.0]
+size = [0.3, 1.3]
+size_pow = 0.6
+emissive = 1.3
+temp = [4200.0, 800.0]
+to_smoke_at = 0.55
+smoke_albedo = 0.05
+alpha = [0.8, 0.0]
+density = 7.0
+distortion = 0.4
+erosion = 1.5
+fade_in = 0.04
+fade_out = 0.3
+
+# The dust skirt the shock drives across the floor (lit, not glowing).
+[kinds.dust]
+style = "media"
+emissive = 0.0
+drag = 1.6
+buoyancy = 0.3
+curl = 0.9
+curl_scale = 0.3
+force_response = 0.8
+life = [1.2, 2.4]
+size = [0.35, 1.8]
+size_pow = 0.5
+color = ["#6a5b4e", "#4a4038"]
+alpha = [0.42, 0.0]
+density = 1.4
+erosion = 0.7
+fade_in = 0.05
+
+# Soot that keeps climbing off the cloud (lit, not glowing).
+[kinds.smoke]
+style = "media"
+emissive = 0.0
+drag = 1.2
+buoyancy = 1.3
+curl = 1.5
+curl_scale = 0.35
+life = [2.2, 4.0]
+size = [0.5, 2.2]
+size_pow = 0.55
+color = ["#191513", "#2c2826"]
+alpha = [0.5, 0.0]
+density = 2.2
+erosion = 0.8
+fade_in = 0.15
+fade_out = 0.45
+
+# Holy motes (the light element's): pour into the seed of light, rise off the scorch.
+[kinds.mote]
+style = "glow"
+drag = 1.3
+buoyancy = 1.5
+curl = 1.1
+curl_scale = 0.45
+force_response = 0.7
+life = [1.6, 3.4]
+size = [0.026, 0.01]
+stretch = 0.012
+emissive = 4.5
+color = ["#ffe7b0", "#ffa83a"]
+alpha = [1.0, 0.0]
+fade_in = 0.12
+fade_out = 0.45
+
+# Holy sparks (the light element's): thrown by the blast, bounce off the floor.
+[kinds.spark]
+style = "glow"
+drag = 0.9
+gravity = 5.0
+restitution = 0.35
+friction = 0.35
+life = [0.3, 0.9]
+size = [0.024, 0.008]
+stretch = 0.03
+emissive = 9.0
+color = ["#ffffff", "#ffbf50"]
+alpha = [1.0, 0.0]
+
+# Void motes (the void element's): fall into the collapse.
+[kinds.void_mote]
+style = "glow"
+drag = 0.2
+life = [0.7, 1.1]
+size = [0.016, 0.006]
+stretch = 0.03
+emissive = 2.4
+color = ["#a780ff", "#6a2dff"]
+alpha = [0.3, 1.0]
+fade_in = 0.3
+fade_out = 0.1
+force_response = 1.0

@@ -1,0 +1,7 @@
+# A z3d pack: games take it with `z3d pack add elements`. See README.md at the repository root.
+name = "elements"
+description = "39 elemental spells rebuilt from Ultra Elements: lightning, fire, water, ice, earth, wind, void, light, acid, arcane and hybrids, each with its charge, impact and aftermath, for Z3D and three.js games."
+author = "Zetta 3D"
+version = "0.1.0"
+# The z3d versions it works with.
+z3d = "0.1"

@@ -1,0 +1,235 @@
+# Wind: Cyclone and Wind Slash. Rebuilt from Ultra Elements (MIT). Both engines read this file:
+# change a setting here and the spell changes. Air is invisible: it shows by what it carries and
+# by how it bends the light.
+id = "wind"
+name = "Wind"
+element = "wind"
+forms = ["Cyclone", "Wind Slash"]
+shape = "projectile"
+radius = 0.3
+
+# Cyclone's; Wind Slash charges for 0.35 s, strikes for 0.15 s and lingers 1 s. Cyclone lingers
+# for its `duration`.
+[timing]
+charge = 0.9
+impact = 0.3
+linger = 3.5
+sustain = 8.0
+
+[params]
+strength = 1.0
+size = 1.0
+drift = 3.5
+duration = 3.5
+dust = 1.0
+debris = 1.0
+streaks = 1.0
+refraction = 1.0
+slash_speed = 24.0
+slash_size = 1.0
+tilt = 50.0
+scratch = 1.0
+air = "#dff4ff"
+dust_color = "#7d6a55"
+
+# Each setting's [min, max, step].
+[ranges]
+strength = [0.2, 2.5, 0.01]
+size = [0.4, 2.0, 0.01]
+drift = [0.0, 10.0, 0.1]
+duration = [1.0, 8.0, 0.1]
+dust = [0.0, 3.0, 0.01]
+debris = [0.0, 3.0, 0.01]
+streaks = [0.0, 3.0, 0.01]
+refraction = [0.0, 3.0, 0.01]
+slash_speed = [6.0, 50.0, 0.1]
+slash_size = [0.4, 2.5, 0.01]
+tilt = [0.0, 90.0, 1.0]
+scratch = [0.0, 2.0, 0.01]
+
+[presets."dust devil"]
+size = 0.7
+strength = 1.3
+dust = 1.8
+debris = 0.6
+dust_color = "#b4875a"
+air = "#ffe9cf"
+
+[presets.gale]
+size = 1.4
+strength = 1.8
+streaks = 2.0
+refraction = 1.6
+debris = 2.2
+slash_size = 1.5
+scratch = 1.6
+
+[presets."spirit wind"]
+air = "#8dffd6"
+dust_color = "#5f8f84"
+streaks = 2.4
+dust = 0.5
+refraction = 1.4
+
+# Streaks of moving air.
+[kinds.streak]
+style = "glow"
+drag = 0.4
+curl = 1.2
+curl_scale = 0.3
+force_response = 2.0
+life = [0.35, 0.7]
+size = [0.016, 0.006]
+stretch = 0.08
+emissive = 1.8
+color = ["#dff4ff", "#a7c6d4"]
+alpha = [0.9, 0.0]
+fade_in = 0.2
+fade_out = 0.4
+
+# Sunlit grit floating up.
+[kinds.mote]
+style = "glow"
+drag = 1.0
+buoyancy = 0.9
+curl = 0.9
+curl_scale = 0.5
+force_response = 1.2
+life = [1.4, 2.4]
+size = [0.014, 0.007]
+stretch = 0.012
+emissive = 1.1
+color = ["#fff0d6", "#d6c6a6"]
+alpha = [1.0, 0.0]
+fade_in = 0.25
+fade_out = 0.35
+
+# Dust carried up the funnel wall.
+[kinds.dust]
+style = "media"
+drag = 0.25
+buoyancy = 0.2
+curl = 0.5
+curl_scale = 0.25
+force_response = 2.5
+life = [1.1, 1.9]
+size = [0.35, 1.2]
+size_pow = 0.6
+color = ["#7d6a55", "#8c7760"]
+alpha = [0.2, 0.0]
+density = 2.6
+erosion = 0.55
+fade_in = 0.2
+fade_out = 0.4
+
+# The debris cloud rolling round the foot.
+[kinds.skirt]
+style = "media"
+drag = 1.2
+buoyancy = 0.3
+curl = 0.6
+curl_scale = 0.2
+force_response = 1.3
+life = [1.0, 1.8]
+size = [0.4, 1.2]
+color = ["#7d6a55", "#8c7760"]
+alpha = [0.1625, 0.0]
+density = 1.7
+erosion = 0.6
+fade_in = 0.15
+
+# Dust kicked up off the floor.
+[kinds.kick]
+style = "media"
+drag = 2.4
+buoyancy = 0.35
+curl = 0.6
+curl_scale = 0.3
+life = [0.6, 1.3]
+size = [0.2, 0.95]
+color = ["#7d6a55", "#8c7760"]
+alpha = [0.1125, 0.0]
+density = 1.6
+erosion = 0.6
+fade_in = 0.05
+
+# Shimmering air: bends what's behind it, nothing else.
+[kinds.haze]
+style = "media"
+drag = 0.3
+force_response = 2.5
+life = [0.9, 1.5]
+size = [0.9, 1.8]
+alpha = [1.0, 0.0]
+density = 0.0
+distortion = 4.5
+fade_in = 0.25
+fade_out = 0.4
+
+# Leaves: flutter, tumble and settle.
+[kinds.leaf]
+style = "debris"
+mesh = "leaf"
+drag = 1.2
+gravity = 1.4
+curl = 2.5
+curl_scale = 0.4
+force_response = 2.4
+restitution = 0.1
+friction = 0.8
+life = [2.5, 4.0]
+size = [0.09, 0.09]
+spin = 7.0
+color = ["#5e5a2c", "#000000"]
+alpha = [1.0, 0.75]
+fade_out = 0.15
+
+# Gravel.
+[kinds.pebble]
+style = "debris"
+mesh = "rock"
+drag = 0.15
+gravity = 9.8
+force_response = 2.2
+restitution = 0.3
+friction = 0.5
+life = [1.8, 3.0]
+size = [0.07, 0.07]
+spin = 9.0
+color = ["#7a736b", "#000000"]
+alpha = [1.0, 0.9]
+fade_out = 0.1
+
+# Heavy rubble: lifted slowly, swung wide and thrown out of the funnel, lands and tumbles.
+[kinds.chunk]
+style = "debris"
+mesh = "rock"
+drag = 0.06
+gravity = 9.8
+force_response = 0.75
+restitution = 0.22
+friction = 0.65
+life = [2.6, 3.6]
+size = [0.15, 0.15]
+spin = 5.0
+color = ["#6e655b", "#000000"]
+alpha = [1.0, 0.92]
+fade_out = 0.08
+
+# Dust dragged off the floor by a passing blade: hangs, spreads and settles.
+[kinds.sheet]
+style = "media"
+drag = 3.2
+buoyancy = 0.25
+curl = 0.9
+curl_scale = 0.35
+force_response = 1.0
+life = [0.9, 1.7]
+size = [0.25, 1.1]
+size_pow = 0.5
+color = ["#7d6a55", "#8c7760"]
+alpha = [0.16, 0.0]
+density = 2.2
+erosion = 0.55
+fade_in = 0.04
+fade_out = 0.5

@@ -1,0 +1,167 @@
+# Absolute Zero: a bell of freezing fog drops onto the target, holds it in a cold monochrome
+# while frost crawls in, then bursts. Rebuilt from Ultra Elements (MIT). Both engines read this
+# file: change a setting here and the spell changes.
+id = "absolute-zero"
+name = "Absolute Zero"
+element = "ice"
+order = 10.0
+shape = "area"
+
+[timing]
+charge = 1.3
+impact = 0.25
+linger = 6.0
+
+[params]
+radius = 3.6
+drop = 2.6
+hold = 2.6
+desaturate = 0.85
+negative = 1.0
+haze = 1.0
+lens = 1.0
+frost = 1.0
+cracks = 1.0
+shards = 1.0
+dust = 1.0
+mist = 1.0
+glints = 1.0
+tint = "#a9d8ff"
+glow = "#62d4ff"
+
+# Each setting's [min, max, step].
+[ranges]
+radius = [2.0, 6.0, 0.01]
+drop = [2.0, 10.0, 0.1]
+hold = [1.0, 5.0, 0.05]
+desaturate = [0.0, 1.0, 0.01]
+negative = [0.0, 1.0, 0.01]
+haze = [0.0, 3.0, 0.01]
+lens = [0.0, 3.0, 0.01]
+frost = [0.0, 2.0, 0.01]
+cracks = [0.0, 3.0, 0.01]
+shards = [0.0, 3.0, 0.01]
+dust = [0.0, 3.0, 0.01]
+mist = [0.0, 3.0, 0.01]
+glints = [0.0, 3.0, 0.01]
+
+[presets.glacier]
+tint = "#6fb4ff"
+glow = "#3f86ff"
+desaturate = 0.7
+haze = 1.5
+
+[presets.whiteout]
+tint = "#e6f4ff"
+glow = "#bfefff"
+desaturate = 1.0
+haze = 2.4
+mist = 2.0
+dust = 2.2
+
+[presets.cryo]
+tint = "#8ffff0"
+glow = "#2fffd8"
+cracks = 2.2
+radius = 4.6
+hold = 3.2
+
+# Diamond dust: tiny crystals that hang in the frozen air and sparkle.
+[kinds.dust]
+style = "glow"
+drag = 2.4
+gravity = 0.1
+curl = 0.35
+curl_scale = 0.35
+force_response = 0.8
+life = [1.6, 3.0]
+size = [0.013, 0.008]
+emissive = 7.0
+color = ["#ffffff", "#a6e8ff"]
+alpha = [1.0, 0.5]
+fade_in = 0.3
+fade_out = 0.35
+
+# The bell's fragments: pale lit ice with a little of the shell's cyan in them.
+[kinds.pane]
+style = "debris"
+mesh = "shard"
+drag = 0.3
+gravity = 9.8
+restitution = 0.3
+friction = 0.55
+life = [1.6, 3.2]
+size = [0.17, 0.08]
+size_pow = 1.5
+spin = 11.0
+color = ["#e2f6ff", "#2a7fa8"]
+alpha = [1.0, 0.05]
+fade_out = 0.25
+
+# Cold air: lit fog that sinks and slides along the floor.
+[kinds.chill]
+style = "media"
+drag = 1.6
+buoyancy = -0.8
+curl = 0.5
+curl_scale = 0.25
+restitution = 0.0
+friction = 0.02
+force_response = 0.5
+life = [1.4, 2.6]
+size = [0.35, 1.2]
+size_pow = 0.6
+color = ["#e4f2ff", "#bcd6ec"]
+alpha = [0.13, 0.0]
+density = 1.1
+erosion = 0.6
+light_response = 1.5
+fade_in = 0.2
+fade_out = 0.45
+
+# Ice's motes, glints and chips (the same as ice.spell.toml's).
+[kinds.mote]
+style = "glow"
+drag = 0.25
+curl = 0.8
+curl_scale = 0.5
+life = [0.5, 0.75]
+size = [0.012, 0.006]
+stretch = 0.008
+emissive = 9.0
+color = ["#ffffff", "#8fe6ff"]
+alpha = [0.25, 1.0]
+fade_in = 0.35
+fade_out = 0.12
+force_response = 0.0
+
+# Glints: ice dust catching the light.
+
+[kinds.glint]
+style = "glow"
+drag = 0.6
+gravity = 6.5
+restitution = 0.3
+friction = 0.45
+life = [0.6, 1.6]
+size = [0.02, 0.006]
+stretch = 0.02
+emissive = 7.0
+color = ["#ffffff", "#86ddff"]
+alpha = [1.0, 0.0]
+
+# Shard debris.
+
+[kinds.chip]
+style = "debris"
+mesh = "shard"
+drag = 0.4
+gravity = 9.8
+restitution = 0.25
+friction = 0.5
+life = [0.8, 1.6]
+size = [0.09, 0.03]
+spin = 14.0
+color = ["#e6f8ff", "#1d5f86"]
+alpha = [1.0, 0.04]
+fade_out = 0.3

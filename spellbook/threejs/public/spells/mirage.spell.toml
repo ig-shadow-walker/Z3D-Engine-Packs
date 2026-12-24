@@ -1,0 +1,40 @@
+# Mirage (aether): the spell's settings, read by both engines. Copy this file before changing it.
+id = "mirage"
+name = "Mirage"
+school = "aether"
+cast = "line"
+accent = "#cfa8ff"
+blurb = "A double of the caster sprints the line, drawn only in refraction, and is lost as it slows."
+
+[settings]
+range = 26
+minRange = 3
+speed = 7.4
+lifetime = 1.05
+fadeTime = 0.55
+cooldown = 1.1
+castAnim = "cast2"
+figureScale = 0.98
+figureLead = 0.55
+figureSide = 0
+poseDelay = 0.28
+rate = 45
+window = 2.5
+haltTime = 0.72
+haltCoast = 1.7
+stopPower = 2.1
+stillness = 0
+bodyStrength = 0.9
+refractPower = 1.35
+refractRipple = 0.16
+refractRippleScale = 2.4
+refractRippleSpeed = 1.7
+refractOpacity = 0.95
+refractDepthReject = 0.3
+refractDepthFade = 0.7
+refractPerspective = 0.35
+refractPerspectiveRef = 10
+rumble = 0.006
+lightIntensity = 0
+lightRadius = 6
+lightColor = "#cfe6ff"

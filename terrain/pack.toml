@@ -1,0 +1,7 @@
+# A z3d pack: games take it with `z3d pack add terrain`. See README.md at the repository root.
+name = "terrain"
+description = "Ten ground textures (grass, dry grass, dirt, mud, sand, gravel, forest floor, snow, two rocks), rock and scanned stone models and sculpting brushes for the engine's terrain (from Terrain3D's demo, ambientCG and Poly Haven), with a demo landscape, for Z3D and three.js games."
+author = "Zetta 3D"
+version = "0.1.0"
+# The z3d versions it works with.
+z3d = "0.1"

@@ -1,0 +1,89 @@
+# Aurora Veil (light and arcane). Rebuilt from Ultra Elements (MIT). Both engines read this file:
+# change a setting here and the spell changes.
+#
+# A holy circle draws under the target and motes rise from it; high above, a quiet arc of aurora
+# forms. Then the substorm breaks: curtains brighten, fold and unroll, rays race along them, and a
+# fringe flares at their razor-sharp lower border. They light the ground below and cleanse it.
+id = "aurora-veil"
+name = "Aurora Veil"
+element = "light"
+order = 20.0
+shape = "area"
+
+# The linger follows the `duration` setting.
+[timing]
+charge = 1.2
+impact = 1.0
+linger = 5.5
+
+[params]
+curtains = 3
+length = 18.0
+height = 8.0
+base = 3.4
+fold = 1.0
+rays = 1.0
+speed = 1.0
+duration = 5.5
+intensity = 1.0
+light = 1.0
+precipitation = 1.0
+veil = 1.0
+color = "#19ff66"
+top = "#b23cff"
+fringe = "#ff3fa8"
+
+# Each setting's [min, max, step].
+[ranges]
+curtains = [1, 4, 1]
+length = [8.0, 26.0, 0.1]
+height = [4.0, 14.0, 0.1]
+base = [2.5, 8.0, 0.05]
+fold = [0.0, 2.5, 0.01]
+rays = [0.0, 2.0, 0.01]
+speed = [0.2, 3.0, 0.01]
+duration = [2.0, 12.0, 0.1]
+intensity = [0.1, 3.0, 0.01]
+light = [0.0, 3.0, 0.01]
+precipitation = [0.0, 3.0, 0.01]
+veil = [0.0, 2.0, 0.01]
+
+[presets.substorm]
+curtains = 4
+fold = 1.7
+rays = 1.6
+speed = 2.0
+intensity = 1.4
+light = 1.3
+
+[presets."quiet arc"]
+curtains = 1
+length = 24.0
+fold = 0.45
+rays = 0.6
+speed = 0.45
+duration = 8.0
+intensity = 0.8
+
+[presets."blood aurora"]
+color = "#ff2b47"
+top = "#a01cff"
+fringe = "#ffb0d0"
+rays = 1.3
+
+# Faint precipitation drifting down from the lower borders.
+[kinds.rain]
+style = "glow"
+drag = 1.5
+gravity = 0.6
+curl = 1.1
+curl_scale = 0.6
+force_response = 0.8
+life = [2.2, 3.6]
+size = [0.022, 0.008]
+stretch = 0.04
+emissive = 4.0
+color = ["#d8fff0", "#2dff8a"]
+alpha = [1.0, 0.0]
+fade_in = 0.25
+fade_out = 0.5

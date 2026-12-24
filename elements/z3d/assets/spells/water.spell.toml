@@ -1,0 +1,119 @@
+# Water: Tidal Lance and Geyser. Rebuilt from Ultra Elements (MIT). Both engines read this file:
+# change a setting here and the spell changes.
+#
+# Tidal Lance is a fire-hose jet: a ballistic glass rod of water from the caster to what it hits,
+# whipping, tearing into droplets downstream, sheeting round the target and flooding the floor.
+# Geyser dives a ball of water into the floor at the target, heaves it up as a smooth blue dome
+# for a quarter second, then a white column bursts up through it and falls back round its foot.
+id = "water"
+name = "Water"
+element = "water"
+forms = ["Tidal Lance", "Geyser"]
+shape = "beam"
+
+[timing]
+charge = 0.6
+impact = 0.35
+linger = 3.0
+sustain = 1.4
+
+[params]
+size = 1.0
+speed = 32.0
+whip = 1.0
+height = 4.5
+droplets = 1.0
+mist = 1.0
+splash = 1.0
+wetness = 1.0
+clarity = 1.0
+tint = "#2fa8ff"
+
+# Each setting's [min, max, step].
+[ranges]
+size = [0.5, 2.0, 0.01]
+speed = [12.0, 60.0, 0.5]
+whip = [0.0, 2.0, 0.01]
+height = [1.5, 8.0, 0.1]
+droplets = [0.0, 3.0, 0.01]
+mist = [0.0, 3.0, 0.01]
+splash = [0.3, 2.0, 0.01]
+wetness = [0.0, 2.0, 0.01]
+clarity = [0.2, 3.0, 0.01]
+
+[presets.tropical]
+tint = "#1fe0c8"
+clarity = 1.6
+
+[presets.abyssal]
+tint = "#1a4dff"
+clarity = 0.45
+mist = 1.4
+
+[presets."violet tide"]
+tint = "#9a6bff"
+clarity = 0.9
+
+# Drops and beads: tiny bright points that fall, bounce once and splash.
+[kinds.drop]
+style = "glow"
+drag = 0.1
+gravity = 9.8
+restitution = 0.3
+friction = 0.5
+life = [0.9, 1.6]
+size = [0.009, 0.006]
+stretch = 0.005
+emissive = 0.45
+color = ["#e4f4ff", "#8fc6f0"]
+alpha = [1.0, 0.8]
+fade_in = 0.02
+fade_out = 0.08
+morph = "water.splash"
+
+[kinds.splash]
+style = "glow"
+drag = 0.6
+gravity = 9.8
+restitution = 0.2
+friction = 0.6
+kill_on_collide = true
+life = [0.12, 0.32]
+size = [0.008, 0.004]
+stretch = 0.004
+emissive = 0.7
+color = ["#ffffff", "#bfe6ff"]
+alpha = [0.9, 0.0]
+
+# Mist: pale, lit by the sun, drifting on the wind.
+[kinds.mist]
+style = "media"
+drag = 2.2
+buoyancy = 0.2
+curl = 0.5
+curl_scale = 0.25
+life = [1.2, 2.4]
+size = [0.35, 1.5]
+size_pow = 0.6
+color = ["#e2f2ff", "#cfe4f5"]
+alpha = [0.075, 0.0]
+density = 1.4
+erosion = 0.5
+fade_in = 0.12
+light_response = 2.0
+
+# Spray: denser puffs torn off the jet and thrown from the hit.
+[kinds.spray]
+style = "media"
+drag = 1.4
+gravity = 5.0
+curl = 0.3
+life = [0.45, 0.9]
+size = [0.14, 0.5]
+size_pow = 0.7
+color = ["#f2faff", "#dcecf8"]
+alpha = [0.1125, 0.0]
+density = 4.0
+erosion = 0.5
+fade_in = 0.05
+light_response = 2.0

@@ -1,0 +1,75 @@
+# Plague Swarm (the acid element's hero spell). Rebuilt from Ultra Elements (MIT). Both engines
+# read this file: change a setting here and the spell changes.
+# Thousands of glowing insects boil out of the caster's focus, churn into a murmuration overhead,
+# pour off it in a river onto the target, wrap it in a spinning ball and eat it, then scatter.
+# It uses the acid spell's particle kinds (acid.sizzle, acid.drip, acid.fume).
+id = "plague-swarm"
+name = "Plague Swarm"
+element = "acid"
+order = 10.0
+shape = "area"
+
+[timing]
+charge = 2.0
+impact = 1.8
+linger = 8.0
+
+[params]
+count = 1.0
+size = 1.0
+speed = 1.0
+glow = 1.0
+sync = 0.6
+flock = 1.0
+turbulence = 1.0
+radius = 1.15
+landing = 0.32
+hold = 3.0
+corrosion = 1.0
+color = "#a8ff2a"
+color2 = "#f0ff58"
+chitin = "#262619"
+
+# Each setting's [min, max, step].
+[ranges]
+count = [0.1, 1.0, 0.01]
+size = [0.5, 2.5, 0.01]
+speed = [0.4, 2.0, 0.01]
+glow = [0.0, 4.0, 0.01]
+sync = [0.0, 1.0, 0.01]
+flock = [0.0, 2.0, 0.01]
+turbulence = [0.0, 3.0, 0.01]
+radius = [0.7, 2.2, 0.01]
+landing = [0.0, 0.8, 0.01]
+hold = [1.0, 6.0, 0.1]
+corrosion = [0.0, 1.5, 0.01]
+
+[presets.locusts]
+glow = 0.3
+size = 1.35
+speed = 1.25
+sync = 0.0
+landing = 0.5
+chitin = "#3d3420"
+color = "#c8ff3a"
+turbulence = 1.2
+
+[presets.fireflies]
+glow = 2.4
+size = 0.7
+count = 0.5
+sync = 0.9
+speed = 0.6
+turbulence = 0.6
+landing = 0.15
+color = "#d6ff4a"
+color2 = "#ffd34a"
+chitin = "#121210"
+
+[presets.blight]
+color = "#6dff3a"
+color2 = "#3affb4"
+glow = 1.5
+corrosion = 1.45
+hold = 4.5
+radius = 1.35

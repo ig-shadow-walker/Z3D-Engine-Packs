@@ -1,0 +1,131 @@
+# Portal: two linked portals. A opens between the caster and the target, facing the caster; B
+# opens behind the target, facing it. Each opens as a slit of light that tears wide, then clears
+# into a view out of the other; a stream of motes pours from the caster into A and out of B into
+# the target's back. Then the rims go unstable and each squeezes shut and pops. Rebuilt from Ultra
+# Elements (MIT). Both engines read this file. It uses the void spell's mote, spark and smoke kinds.
+id = "portal"
+name = "Portal"
+element = "void"
+order = 10.0
+forms = []
+shape = "area"
+radius = 0.35
+
+[timing]
+charge = 1.2
+impact = 2.4
+linger = 2.0
+
+[params]
+size = 1.0
+reach = 1.0
+speed = 16.0
+stream = 1.0
+sparks = 1.0
+clarity = 1.0
+swirl = 1.0
+ripple = 1.0
+knockback = 1.0
+corruption = 1.0
+rim = "#9a4dff"
+core = "#efe4ff"
+
+# Each setting's [min, max, step].
+[ranges]
+size = [0.5, 1.6, 0.01]
+reach = [0.6, 1.8, 0.01]
+speed = [6.0, 30.0, 0.1]
+stream = [0.0, 3.0, 0.01]
+sparks = [0.0, 3.0, 0.01]
+clarity = [0.0, 1.0, 0.01]
+swirl = [0.0, 3.0, 0.01]
+ripple = [0.0, 3.0, 0.01]
+knockback = [0.0, 3.0, 0.01]
+corruption = [0.0, 3.0, 0.01]
+
+[presets."event horizon"]
+rim = "#5a8cff"
+core = "#e4f0ff"
+ripple = 2.2
+swirl = 0.6
+sparks = 0.4
+
+[presets."ember ring"]
+rim = "#ff7a1a"
+core = "#fff0d8"
+sparks = 2.2
+swirl = 1.4
+corruption = 0.3
+
+[presets.abyss]
+rim = "#ff2a60"
+core = "#ffd6e0"
+clarity = 0.55
+swirl = 2.0
+corruption = 2.0
+stream = 1.6
+
+# The entering sheet: no forces, no collisions; each lives exactly its flight time to A.
+[kinds.stream]
+style = "glow"
+drag = 0.0
+gravity = 0.0
+force_response = 0.0
+life = [1.0, 1.0]
+size = [0.026, 0.022]
+stretch = 0.03
+emissive = 3.2
+color = ["#f1e9ff", "#a670ff"]
+alpha = [1.0, 1.0]
+fade_in = 0.03
+fade_out = 0.001
+
+# Out of B: real particles that splash on what they hit.
+[kinds.jet]
+style = "glow"
+drag = 0.4
+gravity = 2.0
+force_response = 0.0
+restitution = 0.25
+friction = 0.5
+life = [0.45, 0.8]
+size = [0.026, 0.01]
+stretch = 0.03
+emissive = 5.0
+color = ["#f1e9ff", "#7b2dff"]
+alpha = [1.0, 0.0]
+fade_in = 0.001
+fade_out = 0.35
+morph = "portal.splash"
+
+[kinds.splash]
+style = "glow"
+drag = 1.3
+gravity = 7.0
+force_response = 0.5
+restitution = 0.3
+friction = 0.4
+life = [0.25, 0.6]
+size = [0.03, 0.006]
+stretch = 0.03
+emissive = 11.0
+color = ["#ffffff", "#8a3dff"]
+alpha = [1.0, 0.0]
+paints = "corruption"
+paint_amount = 0.05
+
+# Rim sparks ride the portal's orbit force round the edge, then fall.
+[kinds.spark]
+style = "glow"
+drag = 0.35
+gravity = 2.4
+force_response = 1.0
+restitution = 0.3
+friction = 0.3
+life = [0.45, 1.0]
+size = [0.022, 0.006]
+stretch = 0.045
+emissive = 8.0
+color = ["#f4ecff", "#8a3dff"]
+alpha = [1.0, 0.0]
+fade_in = 0.02

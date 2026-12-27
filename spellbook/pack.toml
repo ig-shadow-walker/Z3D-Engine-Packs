@@ -3,5 +3,5 @@ name = "spellbook"
 description = "100 spell effects in 15 schools (frost, storm, flame, arcane, tide, forge, chrono, blood, hive, stone, void, lumen, ink, verdant, aether), rebuilt from threejs-vfx: line casts and area casts, each with its travel, impact and fade, for Z3D and three.js games."
 author = "Zetta 3D"
 version = "0.1.0"
-# The z3d versions it works with.
+# The z3d versions it's tested with; it works from the oldest upwards (README.md, Versions).
 z3d = "0.1"

@@ -35,7 +35,7 @@ name = "embers"             # lowercase letters, digits and dashes (the folder's
 description = "One sentence: what it adds to a game."
 author = "Zetta 3D"         # the maker's name or an alias
 version = "0.1.0"           # the crate's version must be the same
-z3d = "0.1"                 # the z3d versions it works with (see Versions below)
+z3d = "0.1"                 # the z3d versions it's tested with (see Versions below)
 
 [requires]                  # other packs it needs, if any
 # sparks = "0.2"
@@ -48,22 +48,24 @@ for both and fills in the rest.
 
 Three version rules keep games working as packs and z3d move on:
 
-- **A pack says which z3d it works with** (`z3d =` in pack.toml). z3d and its engine are
-  released together, so this is also the engine version. Use it to say the pack needs
-  engine changes that came in a given z3d:
+- **A pack works from the z3d it was made for upwards.** `z3d =` in pack.toml says which
+  versions it's tested with. z3d and its engine are released together, so this is also the
+  engine version:
 
   | `z3d =` | means |
   | --- | --- |
-  | `"0.3"` | 0.3.x only (the default kind: a new minor version of z3d may change the engine) |
-  | `">=0.3"` | 0.3 and every later version |
-  | `">=0.3, <0.6"` | from 0.3 up to (not including) 0.6 |
-  | `"~0.3.2"` | 0.3.2 and later 0.3.x |
+  | `"0.3"` | made for and tested with 0.3.x |
+  | `">=0.3, <0.6"` | made for 0.3, tested up to (not including) 0.6 |
+  | `"~0.3.2"` | needs what came in 0.3.2, tested with 0.3.x |
 
-  z3d takes the newest version of a pack that works with it. When a newer one needs a newer
-  z3d, it says so (`z3d packs`, `z3d pack info`, `z3d pack add`): `z3d upgrade`, then
-  `z3d pack update <name>`. A pack made only for older z3d versions is reported as not
-  updated yet. A game whose pack no longer fits (after an upgrade) stops at the build with
+  A new z3d never shuts a pack out. On a version it doesn't name, the pack still goes in, with
+  a note that it isn't tested there. Only a z3d *older* than the pack needs refuses it, and
+  says how to upgrade. When a pack does turn out not to build, z3d names the pack and says
   what to do.
+
+  For this, the crate's Cargo.toml says `z3d_engine = ">=0.3.0"` (and `bevy = ">=..."`, if it
+  names Bevy): Cargo reads a plain `"0.3.0"` as 0.3.x only. `z3d pack check` and
+  `z3d pack build` make sure.
 - **A game pins exact versions** in z3d.toml's `[packs]`. It changes only with
   `z3d pack add` or `z3d pack update`, so every computer builds the same game.
 - **A published version never changes.** The catalog keeps every version ever published, and
@@ -75,21 +77,22 @@ Three version rules keep games working as packs and z3d move on:
 
 ### When a new z3d comes out
 
-A pack that says `z3d = "0.1"` keeps working with every 0.1.x. For 0.2 (or 1.0) it needs a new
-version that says so, or people on the new z3d can't add it. `z3d release` checks this first,
-before it builds anything: it compiles every pack here with the z3d being released, in a test
-game for each engine, and says which are
+Nothing has to be published again. Who checks what:
 
-- **ready**: nothing to do;
-- **working, but not published**: `z3d pack publish <name>`;
-- **compiling, but not listing the new z3d**: raise `z3d =` in pack.toml and `z3d_engine`'s
-  version in the crate's Cargo.toml, give the pack a new version if this one is already out,
-  then publish;
-- **not compiling**: fix it first.
+- **We check the official packs.** `z3d release` compiles every pack here with the z3d being
+  released, before it builds anything, and says which are **ready**, **not published**,
+  **working but not tested with it** (try the pack in a game, then add the version to `z3d =`
+  and publish) or **not compiling** (fix it first). It never stops the release.
+- **Makers check their own**, with `z3d pack check` on the new z3d.
+- **Games don't move by themselves.** A game stays on the engine it's made with, whatever z3d
+  the computer has. `z3d engine upgrade`, in the game's folder, tries it with the new engine:
+  packs that have a newer version for it move too, and the game is built. If it doesn't build,
+  z3d says which pack (or that it's the game's own code) and puts everything back.
+  `z3d engine upgrade --undo` goes back later.
 
-It never stops the release. New pack versions can be published before it: z3d takes the newest
-version made for the z3d a person has, so people on the old one keep getting the old packs.
-Compiling is all it checks: try a pack in a game to see that it still looks right.
+A new pack version can come out before the z3d it's for: people on an older one keep getting
+the version made for theirs. Compiling is all the checks do: look at a pack in a game to see
+that it still looks right.
 
 ## Official packs and everyone else's
 

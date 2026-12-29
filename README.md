@@ -164,3 +164,9 @@ There's no registry and nothing to host for anyone else's packs:
 4. To put it out: raise its version (pack.toml and its crate's Cargo.toml) when its contents
    changed, then `z3d pack publish <name>` (the catalog) or `z3d pack build <name>`
    (to host it yourself).
+
+## License
+
+MIT (see `LICENSE`). Packs rebuilt from other people's work also carry that work's licence, in
+the pack's own folder (`elements/LICENSE-ultra-elements`, `spellbook/LICENSE-threejs-vfx`,
+`terrain/LICENSE-Terrain3D.txt`).
